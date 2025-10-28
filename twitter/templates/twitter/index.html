@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #15202b;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #192734;
+            padding: 15px 20px;
+            border-bottom: 1px solid #38444d;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #1da1f2;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info span {
+            color: #8899a6;
+        }
+
+        .login-container {
+            background-color: #192734;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 50px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .login-container h2 {
+            margin-bottom: 20px;
+            color: #1da1f2;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #8899a6;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #38444d;
+            border-radius: 5px;
+            background-color: #253341;
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1da1f2;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #1da1f2;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background-color: #1a8cd8;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #1da1f2;
+            border: 1px solid #1da1f2;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(29, 161, 242, 0.1);
+        }
+
+        .btn-danger {
+            background-color: #e0245e;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c41e4f;
+        }
+
+        .tweet-box {
+            background-color: #192734;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid #38444d;
+        }
+
+        .tweet-box textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #38444d;
+            border-radius: 10px;
+            background-color: #253341;
+            color: #ffffff;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .tweet-box textarea:focus {
+            outline: none;
+            border-color: #1da1f2;
+        }
+
+        .tweet-box-footer {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .char-count {
+            color: #8899a6;
+            font-size: 14px;
+        }
+
+        .char-count.warning {
+            color: #ffad1f;
+        }
+
+        .char-count.error {
+            color: #e0245e;
+        }
+
+        .feed {
+            margin-top: 20px;
+        }
+
+        .tweet {
+            background-color: #192734;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #38444d;
+        }
+
+        .tweet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .tweet-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1da1f2, #14171a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .display-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .username {
+            color: #8899a6;
+            font-size: 14px;
+        }
+
+        .tweet-content {
+            margin: 15px 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .tweet-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .tweet-action-btn {
+            background: none;
+            border: none;
+            color: #8899a6;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .tweet-action-btn:hover {
+            background-color: rgba(29, 161, 242, 0.1);
+            color: #1da1f2;
+        }
+
+        .retweet-indicator {
+            color: #17bf63;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .error-message {
+            background-color: rgba(224, 36, 94, 0.1);
+            color: #e0245e;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 1px solid rgba(224, 36, 94, 0.3);
+        }
+
+        .success-message {
+            background-color: rgba(23, 191, 99, 0.1);
+            color: #17bf63;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 1px solid rgba(23, 191, 99, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .timestamp {
+            color: #8899a6;
+            font-size: 13px;
+        }
+
+        .follow-btn {
+            padding: 6px 16px;
+            font-size: 13px;
+        }
+
+        .info-text {
+            color: #8899a6;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .demo-users {
+            background-color: #192734;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #38444d;
+        }
+
+        .demo-users h3 {
+            color: #1da1f2;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .demo-users p {
+            color: #8899a6;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐦 Twitter Clone</h1>
+        <div class="user-info" id="userInfo"></div>
+    </div>
+
+    <div class="container">
+        <!-- Login Form -->
+        <div id="loginContainer" class="login-container">
+            <h2>Sign in to Twitter Clone</h2>
+            
+            <div class="demo-users">
+                <h3>Demo Users</h3>
+                <p>Username: <strong>alice</strong>, bob, or charlie<br>Password: <strong>password123</strong></p>
+            </div>
+            
+            <div id="loginError" class="error-message hidden"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+        </div>
+
+        <!-- Main Content (hidden until logged in) -->
+        <div id="mainContent" class="hidden">
+            <!-- Tweet Composer -->
+            <div class="tweet-box">
+                <textarea id="tweetContent" placeholder="What's happening?" maxlength="280"></textarea>
+                <div class="tweet-box-footer">
+                    <span class="char-count" id="charCount">0 / 280</span>
+                    <button class="btn btn-primary" id="tweetBtn">Tweet</button>
+                </div>
+            </div>
+
+            <div id="tweetSuccess" class="success-message hidden"></div>
+            <div id="tweetError" class="error-message hidden"></div>
+
+            <!-- Feed -->
+            <div class="feed" id="feed">
+                <p class="info-text">Loading feed...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        }
+
+        function setupTweetListeners() {
+            // Tweet composer
+            const tweetContent = document.getElementById('tweetContent');
+            const tweetBtn = document.getElementById('tweetBtn');
+            
+            if (tweetContent && tweetBtn) {
+                tweetContent.removeEventListener('input', updateCharCount);
+                tweetBtn.removeEventListener('click', handleTweet);
+                tweetContent.addEventListener('input', updateCharCount);
+                tweetBtn.addEventListener('click', handleTweet);
+            }
+        }
+
+        function checkAuthStatus() {
+            fetch('/api/user/', {
+                credentials: 'same-origin'
+            })
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    }
+                    throw new Error('Not authenticated');
+                })
+                .then(data => {
+                    currentUser = data.username;
+                    showMainContent(data);
+                })
+                .catch(() => {
+                    showLoginForm();
+                });
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            fetch('/api/login/', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentUser = data.username;
+                    // Small delay to ensure cookie is set
+                    setTimeout(() => checkAuthStatus(), 100);
+                } else {
+                    showError('loginError', data.error || 'Login failed');
+                }
+            })
+            .catch(error => {
+                showError('loginError', 'Login failed: ' + error.message);
+            });
+        }
+
+        function handleLogout() {
+            fetch('/api/logout/', {
+                method: 'POST',
+                credentials: 'same-origin'
+            })
+            .then(() => {
+                currentUser = null;
+                showLoginForm();
+            });
+        }
+
+        function showLoginForm() {
+            document.getElementById('loginContainer').classList.remove('hidden');
+            document.getElementById('mainContent').classList.add('hidden');
+        }
+
+        function showMainContent(userData) {
+            document.getElementById('loginContainer').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            
+            // Update user info
+            document.getElementById('userInfo').innerHTML = `
+                <span>@${userData.username}</span>
+                <button class="btn btn-danger" onclick="handleLogout()">Logout</button>
+            `;
+            
+            // Setup tweet event listeners
+            setupTweetListeners();
+            
+            // Load feed
+            loadFeed();
+            
+            // Refresh feed every 5 seconds
+            setInterval(loadFeed, 5000);
+        }
+
+        function updateCharCount() {
+            const content = document.getElementById('tweetContent').value;
+            const count = content.length;
+            const charCountEl = document.getElementById('charCount');
+            charCountEl.textContent = `${count} / 280`;
+            
+            charCountEl.classList.remove('warning', 'error');
+            if (count > 280) {
+                charCountEl.classList.add('error');
+            } else if (count > 250) {
+                charCountEl.classList.add('warning');
+            }
+        }
+
+        function handleTweet() {
+            const content = document.getElementById('tweetContent').value.trim();
+            
+            if (!content) {
+                showError('tweetError', 'Tweet content cannot be empty');
+                return;
+            }
+            
+            if (content.length > 280) {
+                showError('tweetError', 'Tweet must be 280 characters or less');
+                return;
+            }
+
+            fetch('/api/tweet/', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ content })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('tweetContent').value = '';
+                    updateCharCount();
+                    showSuccess('tweetSuccess', 'Tweet posted successfully!');
+                    setTimeout(() => hideMessage('tweetSuccess'), 3000);
+                    loadFeed();
+                } else {
+                    showError('tweetError', data.error || 'Failed to post tweet');
+                }
+            })
+            .catch(error => {
+                showError('tweetError', 'Failed to post tweet: ' + error.message);
+            });
+        }
+
+        function loadFeed() {
+            fetch('/api/feed/', {
+                credentials: 'same-origin'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    renderFeed(data.feed);
+                })
+                .catch(error => {
+                    console.error('Failed to load feed:', error);
+                    document.getElementById('feed').innerHTML = 
+                        '<p class="info-text">Failed to load feed</p>';
+                });
+        }
+
+        function renderFeed(items) {
+            const feedEl = document.getElementById('feed');
+            
+            if (items.length === 0) {
+                feedEl.innerHTML = '<p class="info-text">No tweets yet. Be the first to tweet!</p>';
+                return;
+            }
+
+            feedEl.innerHTML = items.map(item => {
+                if (item.type === 'tweet') {
+                    return renderTweet(item);
+                } else {
+                    return renderRetweet(item);
+                }
+            }).join('');
+        }
+
+        function renderTweet(tweet) {
+            const isOwnTweet = tweet.username === currentUser;
+            const initials = tweet.display_name.charAt(0).toUpperCase();
+            const timestamp = formatTimestamp(tweet.created_at);
+
+            return `
+                <div class="tweet">
+                    <div class="tweet-header">
+                        <div class="tweet-author">
+                            <div class="avatar">${initials}</div>
+                            <div class="author-info">
+                                <div class="display-name">${tweet.display_name}</div>
+                                <div class="username">@${tweet.username}</div>
+                            </div>
+                        </div>
+                        ${!isOwnTweet ? `
+                            <button class="btn btn-secondary follow-btn" onclick="toggleFollow('${tweet.username}', this)">
+                                Follow
+                            </button>
+                        ` : ''}
+                    </div>
+                    <div class="tweet-content">${escapeHtml(tweet.content)}</div>
+                    <div class="timestamp">${timestamp}</div>
+                    <div class="tweet-actions">
+                        ${!isOwnTweet ? `
+                            <button class="tweet-action-btn" onclick="handleRetweet('${tweet.id}')">
+                                🔁 Retweet
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRetweet(retweet) {
+            const initials = retweet.display_name.charAt(0).toUpperCase();
+            const timestamp = formatTimestamp(retweet.created_at);
+
+            return `
+                <div class="tweet">
+                    <div class="retweet-indicator">
+                        🔁 ${retweet.retweeted_by_display} retweeted
+                    </div>
+                    <div class="tweet-header">
+                        <div class="tweet-author">
+                            <div class="avatar">${initials}</div>
+                            <div class="author-info">
+                                <div class="display-name">${retweet.display_name}</div>
+                                <div class="username">@${retweet.username}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tweet-content">${escapeHtml(retweet.content)}</div>
+                    <div class="timestamp">${timestamp}</div>
+                </div>
+            `;
+        }
+
+        function handleRetweet(tweetId) {
+            fetch('/api/retweet/', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ tweet_id: tweetId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showSuccess('tweetSuccess', 'Retweeted successfully!');
+                    setTimeout(() => hideMessage('tweetSuccess'), 3000);
+                    loadFeed();
+                } else {
+                    showError('tweetError', data.error || 'Failed to retweet');
+                    setTimeout(() => hideMessage('tweetError'), 3000);
+                }
+            })
+            .catch(error => {
+                showError('tweetError', 'Failed to retweet: ' + error.message);
+                setTimeout(() => hideMessage('tweetError'), 3000);
+            });
+        }
+
+        function toggleFollow(username, button) {
+            const isFollowing = button.textContent.trim() === 'Unfollow';
+            const endpoint = isFollowing ? '/api/unfollow/' : '/api/follow/';
+            
+            fetch(endpoint, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    button.textContent = isFollowing ? 'Follow' : 'Unfollow';
+                    button.classList.toggle('btn-secondary');
+                    button.classList.toggle('btn-primary');
+                }
+            })
+            .catch(error => {
+                console.error('Failed to toggle follow:', error);
+            });
+        }
+
+        function formatTimestamp(isoString) {
+            const date = new Date(isoString);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            
+            const diffHours = Math.floor(diffMins / 60);
+            if (diffHours < 24) return `${diffHours}h ago`;
+            
+            const diffDays = Math.floor(diffHours / 24);
+            return `${diffDays}d ago`;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showError(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        function showSuccess(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        function hideMessage(elementId) {
+            const el = document.getElementById(elementId);
+            el.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
